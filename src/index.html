@@ -2,12 +2,29 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>AgGridDemo</title>
+  <title>CMMS</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="
+  default-src 'self';
+img-src 'self' https://cmms.ilizien-projects-cdf.in/ data:;
+style-src 'self'  https://cmms.ilizien-projects-cdf.in/ 'nonce-sha256-9/hjoUyoPHDsSYWQXT9YP7IGPJwk5vM2jK2CzAeKqe4=';
+frame-ancestors 'self';
+object-src 'none';
+script-src  'self' 'nonce-sha256-9/hjoUyoPHDsSYWQXT9YP7IGPJwk5vM2jK2CzAeKqe4=' 'unsafe-inline' https://cmms.ilizien-projects-cdf.in;
+connect-src 'self' https://cmms-api.ilizien-projects-cdf.in;
+font-src 'self' https://cmms.ilizien-projects-cdf.in;
+form-action 'self' ;
+base-uri 'self';
+">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+  
+  <!-- <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"> -->
+  <!-- <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"> -->
+  <link href="assets/print.css" rel="stylesheet" media="print">
+  <!-- <script src="https://cdn.tailwindcss.com"></script> -->
 </head>
-<body>
-  <app-root></app-root>
+<body class="mat-typography">
+  <app-root ngCspNonce="sha256-9/hjoUyoPHDsSYWQXT9YP7IGPJwk5vM2jK2CzAeKqe4="></app-root>
 </body>
 </html>
