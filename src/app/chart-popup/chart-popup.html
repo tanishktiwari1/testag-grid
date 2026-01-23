@@ -1,0 +1,88 @@
+<div class="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+  <div class="bg-white rounded-xl shadow-xl w-[900px] max-w-full h-[520px] flex flex-col">
+
+    <!-- HEADER -->
+    <div class="flex justify-between items-center p-4">
+      <h2 class="text-lg font-semibold">Selected Data Analytics</h2>
+      <button (click)="close.emit()" class="text-gray-500 hover:text-gray-800 text-xl">✖</button>
+    </div>
+
+    <!-- CHART CONTROLS -->
+    <div class="flex gap-2 p-4">
+      <button (click)="setChartType('line')" class="px-4 py-1.5 rounded border text-sm font-medium" [ngClass]="{
+          'bg-blue-600 text-white border-blue-600': chartType === 'line',
+          'bg-white text-gray-700 border-gray-300': chartType !== 'line'
+        }">
+        Line
+      </button>
+      <button (click)="setChartType('bar')" class="px-4 py-1.5 rounded border text-sm font-medium" [ngClass]="{
+          'bg-blue-600 text-white border-blue-600': chartType === 'bar',
+          'bg-white text-gray-700 border-gray-300': chartType !== 'bar'
+        }">
+        Bar
+      </button>
+      <button (click)="setChartType('area')" class="px-4 py-1.5 rounded border text-sm font-medium" [ngClass]="{
+          'bg-blue-600 text-white border-blue-600': chartType === 'area',
+          'bg-white text-gray-700 border-gray-300': chartType !== 'area'
+        }">
+        Area
+      </button>
+      <button (click)="setChartType('stacked')" class="px-4 py-1.5 rounded border text-sm font-medium" [ngClass]="{
+          'bg-blue-600 text-white border-blue-600': chartType === 'stacked',
+          'bg-white text-gray-700 border-gray-300': chartType !== 'stacked'
+        }">
+        Stacked Bar
+      </button>
+    </div>
+
+    <!-- AXIS CONTROL -->
+
+    <!-- AXIS CONTROLS -->
+    <div class="flex gap-4 px-4 pb-2 items-center">
+
+      <!-- X AXIS -->
+      <div class="flex items-center gap-2">
+        <label class="text-sm font-medium">X Axis</label>
+        <select class="border rounded px-2 py-1 text-sm" [(ngModel)]="xField" (change)="emitAxisChange()">
+          <option value="make">Make</option>
+          <option value="model">Model</option>
+          <option value="year">Year</option>
+        </select>
+      </div>
+
+      <!-- Y AXIS -->
+      <div class="flex items-center gap-2">
+        <label class="text-sm font-medium">Y Axis</label>
+
+        <label class="flex items-center gap-1 text-sm">
+          <input type="checkbox" [(ngModel)]="showPrice" (change)="emitAxisChange()" />
+          Price
+        </label>
+
+        <label class="flex items-center gap-1 text-sm">
+          <input type="checkbox" [(ngModel)]="showRating" (change)="emitAxisChange()" />
+          Rating
+        </label>
+      </div>
+
+    </div>
+
+
+    <!-- CHART -->
+    <div class="chart-box flex-1">
+      <echarts [options]="options" [merge]="options" [autoResize]="true" (chartInit)="onChartInit($event)">
+      </echarts>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="flex gap-2 p-4 justify-end">
+      <button (click)="download('png')" class="bg-blue-500 text-white px-4 py-1 rounded hover:bg-blue-600">
+        PNG
+      </button>
+      <button (click)="download('svg')" class="bg-green-500 text-white px-4 py-1 rounded hover:bg-green-600">
+        SVG
+      </button>
+    </div>
+
+  </div>
+</div>

@@ -3,22 +3,19 @@ import { provideHttpClient } from '@angular/common/http';
 
 import { AppComponent } from './app/app.component';
 import { appConfig } from './app/app.config';
-
-/* -----------------------------------------------------
-   AG GRID ENTERPRISE LICENSE (MUST BE HERE)
------------------------------------------------------ */
+import { provideEchartsCore } from 'ngx-echarts';
 import { LicenseManager } from 'ag-grid-enterprise';
+import e from 'express';
 
 LicenseManager.setLicenseKey(
   ""
 );
-
-/* -----------------------------------------------------
-   BOOTSTRAP ANGULAR APP
------------------------------------------------------ */
 bootstrapApplication(AppComponent, {
   providers: [
     ...appConfig.providers,
-    provideHttpClient()
+    provideHttpClient(),
+    provideEchartsCore({
+      echarts: () => import('echarts')
+    })
   ]
 }).catch((err) => console.error(err));
